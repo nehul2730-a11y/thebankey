@@ -1,0 +1,81 @@
+.active-offers {
+  background-color: var(--roi-bg, #f8fafc);
+}
+
+.offer-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(7, 76, 62, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(7, 76, 62, 0.08);
+}
+
+.offer-img-col {
+  position: relative;
+  min-height: 250px;
+}
+
+.offer-img-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.offer-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  transition: transform 0.5s;
+}
+
+.offer-card:hover .offer-banner-img {
+  transform: scale(1.05);
+}
+
+.offer-img-overlay {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+}
+
+.offer-card-body {
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 767px) {
+  .offer-card-body {
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .offer-img-col {
+    min-height: 200px;
+  }
+}
+
+.offer-tagline {
+  font-style: italic;
+  font-family: inherit;
+}
+
+.offer-badge-text {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.offer-card-title {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.offer-benefits li i {
+  font-size: 0.85rem;
+}

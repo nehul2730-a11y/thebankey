@@ -1,6 +1,7 @@
 import Landing from "../component/Landing";
 import Feature from "../component/Features";
 import HomeLoanCalculator from "../component/HomeLoanCalculator";
+import ActiveOffers from "../component/ActiveOffers";
 import ChooseUs from "../component/WhyChooseUs";
 import WorkingProcess from "../component/WorkingProcess";
 import ClientTestimonial from "../component/ClientTestimonial";
@@ -13,6 +14,9 @@ const Home = () => {
     <>
       <AnimateOnScroll immediate animation="animate__fadeIn">
         <Landing />
+      </AnimateOnScroll>
+      <AnimateOnScroll animation="animate__fadeInUp">
+        <ActiveOffers />
       </AnimateOnScroll>
       <AnimateOnScroll animation="animate__fadeInUp">
         <Feature />

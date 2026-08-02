@@ -78,7 +78,7 @@ const ContactUs = () => {
                 </p>
                 <ul className="list-unstyled section__content-text">
                   <li className="mb-2">
-                    <strong>Email:</strong> support@thebanky.example
+                    <strong>Email:</strong> support@thebankey.in
                   </li>
                   <li className="mb-2">
                     <strong>Hours:</strong> Mon–Fri, 9:00–18:00 IST
