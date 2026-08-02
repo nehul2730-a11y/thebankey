@@ -9,11 +9,11 @@ import heroMessage from "../assets/images/hero_vector_message.png";
 const teamMembers = [
   {
     title: "Rahul Arora",
-    desc: "Rahul Arora an ex-banker is the founder who has more than 22 years of proficient experience in the field of Home Loan Sales; he looks after the end-to-end process of HNI clients, Builder tie-ups projects approval.",
+    desc: "Rahul Arora is the founder who has more than 22 years of proficient experience. He looks after the end-to-end process of HNI clients, Builder tie-ups, projects approval.",
   },
   {
     title: "Neha Soni ",
-    desc: "Neha Soni is designated as Credit & Operations she is a multitalented person who has home loan experience of more than 5 years. She takes care of all Credit - operations part of the company.",
+    desc: "Neha Soni is designated as Credit and Operations head. She is a versatile person who has home loan experience of more than 5 years. She takes care of all Credit - operations part of the company.",
   },
   {
     title: "Prapti Pandey",

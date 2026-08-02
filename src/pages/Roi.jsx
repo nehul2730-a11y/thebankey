@@ -18,17 +18,35 @@ const inrFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
+// Bank Logo Component with error fallback
+const BankLogo = ({ bank }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !bank.domain) {
+    return <div className="roi-bank-logo-dummy">{bank.code}</div>;
+  }
+
+  return (
+    <img
+      src={`https://www.google.com/s2/favicons?domain=${bank.domain}&sz=64`}
+      alt={`${bank.name} logo`}
+      className="roi-bank-logo-img"
+      onError={() => setFailed(true)}
+    />
+  );
+};
+
 const Roi = () => {
   const formatINR = (value) => inrFormatter.format(Math.max(0, Number(value) || 0));
 
   // Dynamic States for ROI Calculator
   const [loanAmount, setLoanAmount] = useState(5000000); // Default: 50 Lakhs
-  const [interestRate, setInterestRate] = useState(8.4); // Default: 8.40%
+  const [interestRate, setInterestRate] = useState(7.2); // Default: 7.20%
   const [tenure, setTenure] = useState(20); // Default: 20 Years
 
   // Text inputs states
   const [loanAmountInput, setLoanAmountInput] = useState("5000000");
-  const [interestRateInput, setInterestRateInput] = useState("8.4");
+  const [interestRateInput, setInterestRateInput] = useState("7.2");
   const [tenureInput, setTenureInput] = useState("20");
 
   // Sync range slider adjustments back to text boxes
@@ -115,13 +133,22 @@ const Roi = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   const bankRates = [
-    { name: "State Bank of India (SBI)", code: "SBI", salaried: "8.40% - 9.15%", selfEmployed: "8.50% - 9.30%", fee: "Nil to 0.35%", ltv: "Up to 90%" },
-    { name: "HDFC Bank", code: "HDFC", salaried: "8.50% - 9.40%", selfEmployed: "8.65% - 9.55%", fee: "Up to 0.50%", ltv: "Up to 90%" },
-    { name: "ICICI Bank", code: "ICICI", salaried: "8.45% - 9.35%", selfEmployed: "8.60% - 9.50%", fee: "0.25% - 0.50%", ltv: "Up to 90%" },
-    { name: "LIC Housing Finance", code: "LICHF", salaried: "8.35% - 8.90%", selfEmployed: "8.50% - 9.10%", fee: "Flat ₹10k - ₹20k", ltv: "Up to 90%" },
-    { name: "Axis Bank", code: "AXIS", salaried: "8.60% - 9.45%", selfEmployed: "8.75% - 9.60%", fee: "Up to 0.50%", ltv: "Up to 90%" },
-    { name: "Kotak Mahindra Bank", code: "KOTAK", salaried: "8.45% - 9.25%", selfEmployed: "8.55% - 9.35%", fee: "Nil to 0.50%", ltv: "Up to 90%" },
-    { name: "Bank of Baroda (BoB)", code: "BOB", salaried: "8.40% - 9.20%", selfEmployed: "8.50% - 9.40%", fee: "Nil (Campaigns)", ltv: "Up to 90%" },
+    { name: "Bank of India (BoI)", code: "BOI", salaried: "7.10% - 8.60%", selfEmployed: "7.25% - 8.85%", fee: "Nil to 0.25%", ltv: "Up to 90%", domain: "bankofindia.co.in" },
+    { name: "Canara Bank", code: "CANARA", salaried: "7.20% - 8.70%", selfEmployed: "7.35% - 8.95%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "canarabank.com" },
+    { name: "Punjab National Bank (PNB)", code: "PNB", salaried: "7.20% - 8.70%", selfEmployed: "7.35% - 8.95%", fee: "Nil to 0.35%", ltv: "Up to 90%", domain: "pnbindia.in" },
+    { name: "Axis Bank", code: "AXIS", salaried: "7.20% - 8.70%", selfEmployed: "7.35% - 8.95%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "axisbank.com" },
+    { name: "HDFC Bank", code: "HDFC", salaried: "7.20% - 8.70%", selfEmployed: "7.35% - 8.95%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "hdfcbank.com" },
+    { name: "State Bank of India (SBI)", code: "SBI", salaried: "7.20% - 8.75%", selfEmployed: "7.35% - 8.95%", fee: "Nil to 0.35%", ltv: "Up to 90%", domain: "sbi.co.in" },
+    { name: "Punjab & Sind Bank", code: "PSB", salaried: "7.40% - 8.90%", selfEmployed: "7.55% - 9.15%", fee: "Up to 0.25%", ltv: "Up to 90%", domain: "punjabandsindbank.co.in" },
+    { name: "IDBI Bank", code: "IDBI", salaried: "7.55% - 9.05%", selfEmployed: "7.70% - 9.30%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "idbibank.in" },
+    { name: "Bajaj Housing Finance", code: "BAJAJ", salaried: "7.70% - 9.20%", selfEmployed: "7.85% - 9.45%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "bajajhousingfinance.in" },
+    { name: "ICICI Home Finance", code: "ICICIHF", salaried: "7.85% - 9.35%", selfEmployed: "8.00% - 9.60%", fee: "0.25% - 0.50%", ltv: "Up to 90%", domain: "icicihfc.com" },
+    { name: "ICICI Bank", code: "ICICI", salaried: "7.25% - 8.80%", selfEmployed: "7.40% - 9.00%", fee: "0.25% - 0.50%", ltv: "Up to 90%", domain: "icicibank.com" },
+    { name: "LIC Housing Finance", code: "LICHF", salaried: "7.25% - 8.80%", selfEmployed: "7.40% - 9.00%", fee: "Flat ₹10k - ₹20k", ltv: "Up to 90%", domain: "lichousing.com" },
+    { name: "Kotak Mahindra Bank", code: "KOTAK", salaried: "7.20% - 8.75%", selfEmployed: "7.35% - 8.95%", fee: "Nil to 0.50%", ltv: "Up to 90%", domain: "kotak.com" },
+    { name: "Bank of Baroda (BoB)", code: "BOB", salaried: "7.15% - 8.70%", selfEmployed: "7.30% - 8.90%", fee: "Nil (Campaigns)", ltv: "Up to 90%", domain: "bankofbaroda.in" },
+    { name: "Federal Bank", code: "FEDERAL", salaried: "8.75% - 10.25%", selfEmployed: "8.90% - 10.50%", fee: "Up to 0.50%", ltv: "Up to 90%", domain: "federalbank.co.in" },
+    { name: "RBL Bank", code: "RBL", salaried: "9.00% - 10.50%", selfEmployed: "9.15% - 10.75%", fee: "Up to 1.00%", ltv: "Up to 90%", domain: "rblbank.com" },
   ];
 
   const filteredBanks = bankRates.filter((bank) =>
@@ -144,7 +171,7 @@ const Roi = () => {
                     <div className="roi-stat-icon">
                       <i className="bi bi-percent"></i>
                     </div>
-                    <div className="roi-stat-value text-success">8.35% p.a.</div>
+                    <div className="roi-stat-value text-success">7.10% p.a.</div>
                     <div className="roi-stat-label">Lowest ROI Offered</div>
                   </div>
                 </AnimateOnScroll>
@@ -361,7 +388,7 @@ const Roi = () => {
                             <tr key={idx}>
                               <td>
                                 <div className="roi-bank-name">
-                                  <div className="roi-bank-logo-dummy">{bank.code}</div>
+                                  <BankLogo bank={bank} />
                                   {bank.name}
                                 </div>
                               </td>
