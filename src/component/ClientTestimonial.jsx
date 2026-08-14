@@ -7,7 +7,7 @@ import { Pagination, Autoplay } from "swiper/modules";
 
 const TestimonialCard = ({ testimonial }) => {
     const [isExpanded, setIsExpanded] = useState(false);
-    const maxLength = 201;
+    const maxLength = 120;
     const shouldTruncate = testimonial.review && testimonial.review.length > maxLength;
 
     const toggleReadMore = () => {

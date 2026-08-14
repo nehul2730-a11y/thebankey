@@ -30,5 +30,29 @@ export const testimonialData = [
     name: "Amit Patel",
     rating: 5,
     review: "Superb service! They helped me calculate my exact home loan eligibility and even advised on how to improve my CIBIL score. Within a week, my loan was sanctioned by a top-tier bank."
+  },
+  {
+    id: 6,
+    name: "Prarika Singh",
+    rating: 5,
+    review: "I had a great experience with TheBankey loan services. The entire process was smooth, professional, and hassle-free. The team was very helpful, responsive, and guided me clearly throughout the process. I really appreciate their excellent customer service and commitment to making things easy for their customers. Highly recommended for anyone looking for reliable and efficient loan services!"
+  },
+  {
+    id: 7,
+    name: "Ayushya Kumar",
+    rating: 5,
+    review: "Rahul was helpful and available when you needed him. He is polite to a fault as well as proactive."
+  },
+  {
+    id: 8,
+    name: "IK Ajay",
+    rating: 5,
+    review: "Best services. I was really puzzled about the process, but Rahul from Bankey has helped me a lot to make my loan journey smoother."
+  },
+  {
+    id: 9,
+    name: "Hansika Khana",
+    rating: 5,
+    review: "Great experience, would highly recommend."
   }
 ];

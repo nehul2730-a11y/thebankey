@@ -34,11 +34,8 @@ const Footer = () => {
                                 </ul>
                             </div>
                             <div className="social">
-                                <a href="#" className="btn_theme social_box"><i className="bi bi-facebook"></i><span></span></a>
-                                <a href="#" className="btn_theme social_box"><i className="bi bi-twitter"></i><span></span></a>
-                                <a href="#" className="btn_theme social_box"><i className="bi bi-pinterest"></i><span></span></a>
-                                <a href="#" className="btn_theme social_box"><i className="bi bi-twitch"></i><span></span></a>
-                                <a href="#" className="btn_theme social_box"><i className="bi bi-skype"></i><span></span></a>
+                                <a target="_blank" href="https://www.linkedin.com/in/rahul-arora-aa052a74" className="btn_theme social_box"><i className="bi bi-linkedin"></i><span></span></a>
+                                <a target="_blank" href="https://www.instagram.com/thebankey_finwin" className="btn_theme social_box"><i className="bi bi-instagram"></i><span></span></a>
                             </div>
                         </div>
                     </div>
