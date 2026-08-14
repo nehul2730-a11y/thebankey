@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import promoFestive from "../assets/images/promo_festive_offer.jpg";
 import promoBom from "../assets/images/promo_bom_triple_dhamaka.jpg";
+import promoCbi from "../assets/images/promo_cbi_grih_lakshmi.jpg";
 import "./ActiveOffers.css";
 
 const ActiveOffers = () => {
@@ -34,6 +35,21 @@ const ActiveOffers = () => {
         "100% waiver of account handling charges",
         "Interest rate starts @ 7.00% p.a.",
         "Offer valid till 31st December 2026"
+      ]
+    },
+    {
+      id: "grih-lakshmi",
+      badge: "Central Bank of India Offer",
+      title: "Cent Grih Lakshmi Home Loan",
+      rate: "Starting from 7.00% p.a.",
+      fee: "Nil Processing Charges till 31/12/2026",
+      image: promoCbi,
+      tagline: "Turn your dream of owning a home into reality",
+      benefits: [
+        "Exclusive interest rate benefits for women borrowers",
+        "Flexible repayment options designed for your financial comfort",
+        "Quick loan processing with minimal documentation",
+        "Zero processing charges valid till 31st December 2026"
       ]
     }
   ];
