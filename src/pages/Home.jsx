@@ -15,9 +15,9 @@ const Home = () => {
       <AnimateOnScroll immediate animation="animate__fadeIn">
         <Landing />
       </AnimateOnScroll>
-      <AnimateOnScroll animation="animate__fadeInUp">
+      {/* <AnimateOnScroll animation="animate__fadeInUp">
         <ActiveOffers />
-      </AnimateOnScroll>
+      </AnimateOnScroll> */}
       <AnimateOnScroll animation="animate__fadeInUp">
         <Feature />
       </AnimateOnScroll>
